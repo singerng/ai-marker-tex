@@ -1,0 +1,22 @@
+% package to include
+\usepackage[xcolor,leftbars]{changebar}
+
+% environment to mark AI-generated text
+\definecolor{AIbar}{RGB}{110,80,180}
+\cbcolor{AIbar}
+\setlength{\changebarwidth}{2pt} % Bar thickness
+\setlength{\changebarsep}{8pt}   % Distance from the text
+\ifnum\showaimarkers=1
+% Keep the end marker inside math boxes such as amsmath's aligned.
+\DeclareRobustCommand{\AI}[1]{%
+  \cbstart
+  \ifmmode
+    \mathcolor{AIbar}{#1}\vbox{\cbend}%
+  \else
+    \textcolor{AIbar}{#1}\cbend
+  \fi}
+\newenvironment{AItext}{\cbstart}{\cbend}
+\else
+\newcommand{\AI}[1]{#1}
+\newenvironment{AItext}{}{}
+\fi
